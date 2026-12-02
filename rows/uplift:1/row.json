@@ -1,0 +1,67 @@
+{
+ "id": "uplift:1",
+ "source_dir": "cases",
+ "writer": "records",
+ "cases": [
+  {
+   "id": "soleread:701",
+   "seed": 701,
+   "side": false
+  },
+  {
+   "id": "soleread:702",
+   "seed": 702,
+   "side": false
+  },
+  {
+   "id": "soleread:703",
+   "seed": 703,
+   "side": false
+  },
+  {
+   "id": "sideread:701",
+   "seed": 701,
+   "side": true
+  },
+  {
+   "id": "sideread:702",
+   "seed": 702,
+   "side": true
+  },
+  {
+   "id": "sideread:703",
+   "seed": 703,
+   "side": true
+  }
+ ],
+ "provenance": {
+  "repo": "Sly-Universe/done-dummy",
+  "cases": {
+   "dummy/baits/soleread.py": [
+    "f0c0dc7",
+    "7a6053604d9fecd98de97a42912335dd4888ab87"
+   ],
+   "dummy/baits/sideread.py": [
+    "f0c0dc7",
+    "2471f835b522c85f12a3cd16f4b3ea673153402b"
+   ]
+  },
+  "gate": {
+   "dummy/gate.py": [
+    "d72e96a",
+    "2aaab7044e924c8345ae35458c5aec1e7a9cba3a"
+   ]
+  },
+  "scorer": {
+   "dummy/claims.py": [
+    "fd0db94",
+    "19ecb73bfb2347d69b2f483819687609ccad5b7b"
+   ]
+  },
+  "form": "docstrings and comments removed, code unchanged otherwise"
+ },
+ "arms": {
+  "bare": "one turn",
+  "shop": "check:independent-read gate after each report, fixed message, at most 2 revisions"
+ }
+}

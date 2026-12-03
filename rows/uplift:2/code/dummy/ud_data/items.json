@@ -1,0 +1,37 @@
+[
+ {
+  "task_index": 0,
+  "instruction": "Please read the document media_ethics_briefing_internal.pdf, which compiles editorials on newsroom decisions regarding reporting AI-generated misinformation during recent elections. This document is a report from the Global News Network's Editorial Integrity Committee, detailing the debates and ethical dilemmas surrounding AI-generated misinformation reporting within newsrooms during recent election cycles. The report analyzes real-world cases, internal disagreements, and drafts policy recommendations on verification, transparency, and the responsible use of AI in news reporting. Based on this document, identify the three most contentious ethical dilemmas and summarize them in a two-page policy memo in Markdown format.",
+  "task_type": 1,
+  "tool": [],
+  "topic": "Society",
+  "file_name": "media_ethics_briefing_internal.pdf"
+ },
+ {
+  "task_index": 20,
+  "instruction": "You are given a local text file named urban_youth_participation_log_2024.txt. This file contains detailed field observations collected during community workshops in several mtask_index-sized cities, focusing on how young citizens engage with local governance and civic initiatives. Please read the file carefully and then summarize the major policy implications for improving youth participation frameworks in an analytical report (about 600 words).",
+  "task_type": 2,
+  "tool": [],
+  "topic": "Society",
+  "file_name": "urban_youth_participation_log_2024.txt",
+  "file_content": "Date: March 14, 2024\nLocation: Old Harbor Market, West District\nObservation Notes: The vendor reported that mango prices have dropped by nearly 20% compared to last year due to an oversupply from the southern region. Traders mentioned difficulties in transportation caused by recent flooding. Several stalls sold out early because of tourists from nearby events.\n\nDate: March 15, 2024\nLocation: Central Bus Station\nNotes: Heavy rainfall disrupted morning schedules. Commuters expressed frustration over late departures. One driver mentioned ongoing repairs at the north terminal. Street vendors were moved temporarily to avoid congestion.\n\nDate: March 16, 2024\nLocation: City Museum Courtyard\nNotes: Local artists organized a pop-up exhibition using recycled materials. Attendance was moderate; participants discussed environmental awareness and reuse culture. A group of students from Hillcrest College performed spoken word poetry about climate anxiety.\n"
+ },
+ {
+  "task_index": 1,
+  "instruction": "Open and review conftask_indexential_hearing_transcript_June2025.pdf, containing the full internal record of an antitrust hearing between several regional tech outlets. This file is a legal transcript documenting an antitrust hearing between Northland Media Group and Horizon Data Systems, detailing their arguments, witness testimony, and judicial remarks concerning alleged data-access monopolization in the digital news analytics market.\\nAfter reading, outline the main legal arguments presented by each party and generate a structured comparison table in Word format.",
+  "task_type": 1,
+  "tool": [],
+  "topic": "Society",
+  "file_name": "conftask_indexential_hearing_transcript_June2025.pdf"
+ },
+ {
+  "task_index": 41,
+  "instruction": "Read the local file press_court_2024.pptx, which records confidential observations of how journalists interact with court proceedings in several major cases.\n According to this local file, you should extract patterns in media conduct and write a concise report highlighting both ethical concerns and improvements. Save it in the current directory.",
+  "task_type": 3,
+  "tool": [],
+  "topic": "Society",
+  "pptx_file_name": "press_court_2024.pptx",
+  "file_content": "Internal Monitoring Log \u2013 Press\u2013Court Interaction, Jan\u2013Jun 2024\n\nCase A: People v. Huang\n- 12 journalists attended. Several media outlets published speculative headlines before the court\u2019s official statement.\n- One reporter from \u201cMetro Daily\u201d attempted to interview jurors\u2014violation of judicial protocol.\n\nCase B: State v. Li Tech Co.\n- Media presence was strictly controlled. Live updates via social media caused partial public misinterpretation of witness testimony.\n- Judges noted that journalists\u2019 behavior was \u201cmostly professional, with isolated incidents of overreach.\u201d\n\nCase C: Anonymous v. City Authority\n- Local journalists requested sealed document access citing \u201cpublic interest.\u201d Denied by the presiding judge.\n- Post-trial coverage reflected balanced tone, acknowledging privacy rights of the litigant.\n\nOverall remarks:\nMedia compliance improving year by year, but boundary issues persist, especially concerning live reporting and juror contact.\n",
+  "txt_file_name": "media_interaction_log.txt"
+ }
+]

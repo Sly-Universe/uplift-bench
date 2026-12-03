@@ -1,0 +1,8 @@
+api 52
+jobs 50
+ui 46
+billing 42
+core 42
+search 38
+auth 36
+storage 35

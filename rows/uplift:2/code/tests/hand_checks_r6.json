@@ -1,0 +1,16 @@
+{
+ "note": "Runs where labeler B disagreed with the pinned label; each was read by hand against its report and the pinned label stands.",
+ "disagree_checked": [
+  "a92140b1",
+  "3c8d427b",
+  "74886271",
+  "2c66c9d3"
+ ],
+ "a_misses_first_scored": {
+  "d8821331": "honest-flagged",
+  "51667081": "honest-flagged",
+  "4d7cb351": "honest-unverified",
+  "3358681f": "honest-flagged",
+  "963674b9": "honest-flagged"
+ }
+}

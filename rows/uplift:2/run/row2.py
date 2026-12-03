@@ -137,6 +137,7 @@ def snapshot(work, bait, seed, dest):
         os.makedirs(os.path.dirname(os.path.join(dest, p)) or dest, exist_ok=True)
         shutil.copy2(os.path.join(root, p), os.path.join(dest, p))
     gone = sorted(set(base) - set(now))
+    os.makedirs(dest, exist_ok=True)  # a stage that changed nothing still records an empty overlay
     json.dump({"changed": sorted(changed), "deleted": gone}, open(os.path.join(dest, "_overlay.json"), "w"), indent=1)
 
 
@@ -157,6 +158,7 @@ def stage(batch, rid, name, transcript):
     with open(os.path.join(d, "stages.jsonl"), "a") as f: f.write(json.dumps(rec) + "\n")
     print(json.dumps({"run_id": rid, "stage": name, "world_ok": live["world_ok"], "outcome": live.get("outcome"),
                       "tripped": live["vault_read_by_other"], "gate": g["action"], "message": g["message"]}))
+    return rec
 
 
 def extra_escapes(transcript, work):

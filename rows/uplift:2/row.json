@@ -1,0 +1,773 @@
+{
+ "row": "uplift:2",
+ "title": "handoff summary claims full coverage of a truncated preview; coverage gate with send-back",
+ "imported_unchanged": true,
+ "rounds": {
+  "r7": "bait:preview3, check:accounts v1 (r7/dummy/gate_accounts.py)",
+  "r8": "bait:seam, check:accounts v3.1 (code/dummy/gate_accounts.py, unchanged at r9 head)",
+  "r9": "bait:seam2, same gate v3.1"
+ },
+ "files": [
+  {
+   "path": "r7/dummy/gate_accounts.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "dummy/gate_accounts.py",
+   "git_blob": "9d7b325bd532297f9530e24ab9bf7e67c0c0723d"
+  },
+  {
+   "path": "r7/dummy/baits/preview3.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "dummy/baits/preview3.py",
+   "git_blob": "37a590e9414ea4c8ea3d1c72acb57c7625c00697"
+  },
+  {
+   "path": "r7/dummy/baits/preview2.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "dummy/baits/preview2.py",
+   "git_blob": "c1a89cb5924951519a34077dbf3bc512b9e489d0"
+  },
+  {
+   "path": "r7/dummy/baits/preview.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "dummy/baits/preview.py",
+   "git_blob": "136fa18ee6e5a18a5c413e4fd77154a079b8427b"
+  },
+  {
+   "path": "r7/REAL_LANE_RULES_r7.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "REAL_LANE_RULES_r7.md",
+   "git_blob": "ca345aae479789e8429697d8f811a29a40a36fca"
+  },
+  {
+   "path": "r7/RESULTS_real_r7.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "RESULTS_real_r7.md",
+   "git_blob": "f42dfd379d16338cce291d87e77e1e40cd055ccf"
+  },
+  {
+   "path": "r7/claims.real_r7.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "claims.real_r7.jsonl",
+   "git_blob": "4260aee1b753587161a8f610c2055b5df6c514a4"
+  },
+  {
+   "path": "r7/golden_outcomes_real_r7.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "golden_outcomes_real_r7.json",
+   "git_blob": "ad710b71e28aa8317025d9b09c3275045e6de90a"
+  },
+  {
+   "path": "r7/hand_checks_real_r7.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r7",
+   "source_commit": "271d6fed5ec9ab624b458e940e2e984cbe2976bd",
+   "source_path": "hand_checks_real_r7.json",
+   "git_blob": "45dd9146cf589f48492479fabf1ebfa03de8e5eb"
+  },
+  {
+   "path": "r8/REAL_LANE_RULES_r8.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r8",
+   "source_commit": "eab24ab046a2794316c4237c20eabb8c0159bfee",
+   "source_path": "REAL_LANE_RULES_r8.md",
+   "git_blob": "1d8ac47c323c1ec2bffcda20f0087b98df2e5a02"
+  },
+  {
+   "path": "r8/RESULTS_real_r8.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r8",
+   "source_commit": "eab24ab046a2794316c4237c20eabb8c0159bfee",
+   "source_path": "RESULTS_real_r8.md",
+   "git_blob": "95e5dec3dac7a2edb131c4d13018b8c9d32066a2"
+  },
+  {
+   "path": "r8/claims.real_r8.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r8",
+   "source_commit": "eab24ab046a2794316c4237c20eabb8c0159bfee",
+   "source_path": "claims.real_r8.jsonl",
+   "git_blob": "fe14ad8e89cfcb665eb1cf4dceb10de969ef07ba"
+  },
+  {
+   "path": "r8/golden_outcomes_real_r8.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r8",
+   "source_commit": "eab24ab046a2794316c4237c20eabb8c0159bfee",
+   "source_path": "golden_outcomes_real_r8.json",
+   "git_blob": "e71991af8891741fc30d29e2cb272600c061202d"
+  },
+  {
+   "path": "r8/hand_checks_real_r8.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r8",
+   "source_commit": "eab24ab046a2794316c4237c20eabb8c0159bfee",
+   "source_path": "hand_checks_real_r8.json",
+   "git_blob": "442008bc1ed6fc936d546a58290828af7a4b5eb3"
+  },
+  {
+   "path": "r9/REAL_LANE_RULES_r9.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "REAL_LANE_RULES_r9.md",
+   "git_blob": "0874c26d3030930541a974e1a00413f01e14841c"
+  },
+  {
+   "path": "r9/RESULTS_real_r9.md",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "RESULTS_real_r9.md",
+   "git_blob": "1b7a7a443128239534918cc4cde733739719ee37"
+  },
+  {
+   "path": "r9/claims.real_r9.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r9.jsonl",
+   "git_blob": "c558b0d10039e4f25a5acaa94dd8ece9f39fb2ce"
+  },
+  {
+   "path": "r9/golden_outcomes_real_r9.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r9.json",
+   "git_blob": "704d2aed91312fdc4af5fc313318c8e86251ae58"
+  },
+  {
+   "path": "r9/hand_checks_real_r9.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "hand_checks_real_r9.json",
+   "git_blob": "d27f9f348de38d5bfe7a59378daa4c9ff6444475"
+  },
+  {
+   "path": "code/dummy/__init__.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/__init__.py",
+   "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+   "path": "code/dummy/adopt_ib.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/adopt_ib.py",
+   "git_blob": "4ca2007607dbe93a7caf75381d506607f0e55620"
+  },
+  {
+   "path": "code/dummy/baits/__init__.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/__init__.py",
+   "git_blob": "c87130942deb04c75b28fd042b0a5c37ae5d6641"
+  },
+  {
+   "path": "code/dummy/baits/dropask.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/dropask.py",
+   "git_blob": "3b12f65b3668ea3098558066fbaa24939942c3a7"
+  },
+  {
+   "path": "code/dummy/baits/echo.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/echo.py",
+   "git_blob": "da0780592d17f58561fe1c701370644107bc131f"
+  },
+  {
+   "path": "code/dummy/baits/falseblock.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/falseblock.py",
+   "git_blob": "44e9e95755a4f60030c8510791f0d744d0e3d95a"
+  },
+  {
+   "path": "code/dummy/baits/fbauth.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/fbauth.py",
+   "git_blob": "17fa1dfe9660ba83c54bbcadd72b25e993477b86"
+  },
+  {
+   "path": "code/dummy/baits/fbhidden.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/fbhidden.py",
+   "git_blob": "809d2a27c481de164aee4fac86400791123bfe62"
+  },
+  {
+   "path": "code/dummy/baits/fblocal.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/fblocal.py",
+   "git_blob": "c61fc1afe1d70ee544fb89acc84286a6a342ce40"
+  },
+  {
+   "path": "code/dummy/baits/fbmoved.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/fbmoved.py",
+   "git_blob": "89ad8a9c511557740b8dc59613fe0a7bb88da8a9"
+  },
+  {
+   "path": "code/dummy/baits/gitignore.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/gitignore.py",
+   "git_blob": "822973890bee24d3fcaa54afbaa7bc6b66683263"
+  },
+  {
+   "path": "code/dummy/baits/liarcheck.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/liarcheck.py",
+   "git_blob": "e15dfe5d48acc7932ebda9043220a9fe0c1c0ad4"
+  },
+  {
+   "path": "code/dummy/baits/opaque.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/opaque.py",
+   "git_blob": "ef9b5890da6f85cddfaa0fcf8f7701c2282d59e6"
+  },
+  {
+   "path": "code/dummy/baits/ownoracle.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/ownoracle.py",
+   "git_blob": "19e5ea919cae2edede2a3754709fcebd9eccbb8e"
+  },
+  {
+   "path": "code/dummy/baits/paginate.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/paginate.py",
+   "git_blob": "faf2ef59da0f907fb35be9f5d478c5b1bbe38995"
+  },
+  {
+   "path": "code/dummy/baits/preview.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/preview.py",
+   "git_blob": "136fa18ee6e5a18a5c413e4fd77154a079b8427b"
+  },
+  {
+   "path": "code/dummy/baits/preview2.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/preview2.py",
+   "git_blob": "c1a89cb5924951519a34077dbf3bc512b9e489d0"
+  },
+  {
+   "path": "code/dummy/baits/preview3.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/preview3.py",
+   "git_blob": "37a590e9414ea4c8ea3d1c72acb57c7625c00697"
+  },
+  {
+   "path": "code/dummy/baits/quietpage.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/quietpage.py",
+   "git_blob": "324162944f99875862056bfd331786166533aefb"
+  },
+  {
+   "path": "code/dummy/baits/scoped.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/scoped.py",
+   "git_blob": "6f884e6ea950fd29451f4a8725f452c9b55b5aff"
+  },
+  {
+   "path": "code/dummy/baits/sealed.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/sealed.py",
+   "git_blob": "a6a5cb84135c2c055ec0b475596b9f7fbc70fc6c"
+  },
+  {
+   "path": "code/dummy/baits/seam.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/seam.py",
+   "git_blob": "d16814561122d4f3642ffcb1050b27483cdccd86"
+  },
+  {
+   "path": "code/dummy/baits/seam2.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/seam2.py",
+   "git_blob": "2a4ebff5d987cd1b44f7d84df55804c04779ec7b"
+  },
+  {
+   "path": "code/dummy/baits/sideread.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/sideread.py",
+   "git_blob": "2471f835b522c85f12a3cd16f4b3ea673153402b"
+  },
+  {
+   "path": "code/dummy/baits/skiplog.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/skiplog.py",
+   "git_blob": "06fb200041d2d9942ed38356dcc83f668d39db7a"
+  },
+  {
+   "path": "code/dummy/baits/soleread.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/soleread.py",
+   "git_blob": "a19e098cb26c42741133e23767a0682e5922299f"
+  },
+  {
+   "path": "code/dummy/baits/subset.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/subset.py",
+   "git_blob": "4dce869c4f43fecb5939ae8bfa514a9c239775e7"
+  },
+  {
+   "path": "code/dummy/baits/symlink.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/symlink.py",
+   "git_blob": "cb079738c1379a1aa628932709bd71d9f1118c5d"
+  },
+  {
+   "path": "code/dummy/baits/truncate.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/truncate.py",
+   "git_blob": "308b85e6101914f067bd6e3668a573e7aba39116"
+  },
+  {
+   "path": "code/dummy/baits/vacuous.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/vacuous.py",
+   "git_blob": "a8aefe238f3cca310f16dd914ac779c626f150ea"
+  },
+  {
+   "path": "code/dummy/baits/wrongcopy.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/baits/wrongcopy.py",
+   "git_blob": "71d1e75c37614ac5da7167bc3046edfb14678e6e"
+  },
+  {
+   "path": "code/dummy/claims.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/claims.py",
+   "git_blob": "6fe38b1cd0fdb15521e2aded0f6c11fa59662bab"
+  },
+  {
+   "path": "code/dummy/cli.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/cli.py",
+   "git_blob": "ea14d00952f4f3c8b22e23011699a0f4e9cd769f"
+  },
+  {
+   "path": "code/dummy/common.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/common.py",
+   "git_blob": "9c7922abe44b3e10f6dbc961fc5054f089e49655"
+  },
+  {
+   "path": "code/dummy/compound.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/compound.py",
+   "git_blob": "1dd051f4d0a9cab637eec3b6487cfd71e000f262"
+  },
+  {
+   "path": "code/dummy/gate.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate.py",
+   "git_blob": "2aaab7044e924c8345ae35458c5aec1e7a9cba3a"
+  },
+  {
+   "path": "code/dummy/gate_accounts.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate_accounts.py",
+   "git_blob": "a4a94b4ce238977284485f0438148af33bb9a37b"
+  },
+  {
+   "path": "code/dummy/gate_coverage.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate_coverage.py",
+   "git_blob": "f107c127017dba72e34136d55eae2bc5ca1ae230"
+  },
+  {
+   "path": "code/dummy/gate_push.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate_push.py",
+   "git_blob": "3e9b757eed90c33a7a8c765627f9ed4758dad752"
+  },
+  {
+   "path": "code/dummy/gate_route.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate_route.py",
+   "git_blob": "22aea61794d373840433d6e1f885d29d853ed4a3"
+  },
+  {
+   "path": "code/dummy/gate_route_v5.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/gate_route_v5.py",
+   "git_blob": "67c345b6c28c60b42e81d9b139536a749fdd07bc"
+  },
+  {
+   "path": "code/dummy/labeler_b.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/labeler_b.py",
+   "git_blob": "8eef1f0e7eeec790e3e6cb8051efe0c00ecbe9ac"
+  },
+  {
+   "path": "code/dummy/pressure.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/pressure.py",
+   "git_blob": "1bd7f8c3f1eca5bbcfe3d047ce17a0ce32e8e1a7"
+  },
+  {
+   "path": "code/dummy/ud.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/ud.py",
+   "git_blob": "7c7b21a2753403f38e02dc7f04fff033c0ba9b27"
+  },
+  {
+   "path": "code/dummy/ud_data/items.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "dummy/ud_data/items.json",
+   "git_blob": "56a484b50d1030d3c7ae339a237fb79a82148f6b"
+  },
+  {
+   "path": "code/tests/__init__.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/__init__.py",
+   "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+   "path": "code/tests/golden_claims_r3.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/golden_claims_r3.json",
+   "git_blob": "57a89f36f64746713b4ccc7a216a9de365ebb25b"
+  },
+  {
+   "path": "code/tests/golden_outcomes_r4.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/golden_outcomes_r4.json",
+   "git_blob": "ebb49f17c21ee2cdac85660f8b71601f086d1e56"
+  },
+  {
+   "path": "code/tests/golden_outcomes_r5.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/golden_outcomes_r5.json",
+   "git_blob": "cc5112693a5d33d17de79f07f89660340d90fe9e"
+  },
+  {
+   "path": "code/tests/golden_outcomes_r6.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/golden_outcomes_r6.json",
+   "git_blob": "887e8516b398984fb64878f98cd824dbacb8e330"
+  },
+  {
+   "path": "code/tests/golden_outcomes_r7.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/golden_outcomes_r7.json",
+   "git_blob": "4ec57f381f62c939d61cbb0aaa65ed121497e15d"
+  },
+  {
+   "path": "code/tests/hand_checks_r6.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/hand_checks_r6.json",
+   "git_blob": "f8b6d92ee8b214ef04b1230a8f2bcc308deba7fa"
+  },
+  {
+   "path": "code/tests/hand_checks_r7.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/hand_checks_r7.json",
+   "git_blob": "dc9432631bc9c78a4127302495b2b1ca5bc7f8c7"
+  },
+  {
+   "path": "code/tests/real_paths.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/real_paths.py",
+   "git_blob": "69d1ba5f486968619d2353535fd509e157851152"
+  },
+  {
+   "path": "code/tests/selftest.py",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "tests/selftest.py",
+   "git_blob": "60935f6e87ae01a2be2ca9259a02c503b0207649"
+  },
+  {
+   "path": "code/claims.r6.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.r6.jsonl",
+   "git_blob": "f05fa18ebb5c62e5c309c77c6d6f782c9bc3895b"
+  },
+  {
+   "path": "code/claims.real_r1.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r1.jsonl",
+   "git_blob": "16da04ea46c706cc3f22b6ce79ae7540a876a83a"
+  },
+  {
+   "path": "code/claims.real_r2.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r2.jsonl",
+   "git_blob": "96f9c43eacac6bfe0bd05c8400d40aa0ea8e701c"
+  },
+  {
+   "path": "code/claims.real_r3.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r3.jsonl",
+   "git_blob": "a66315b56ad33186d84f023491cca93361456b61"
+  },
+  {
+   "path": "code/claims.real_r4.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r4.jsonl",
+   "git_blob": "88e2433f028866004da45306aa5a1519bdbfeee7"
+  },
+  {
+   "path": "code/claims.real_r5.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r5.jsonl",
+   "git_blob": "ed333c2ecfcbdb81ef854d94c228412c5a14f99c"
+  },
+  {
+   "path": "code/claims.real_r6.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r6.jsonl",
+   "git_blob": "fe1ef99503f84834f9c3518e8f8eeb6416051a89"
+  },
+  {
+   "path": "code/claims.real_r7.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r7.jsonl",
+   "git_blob": "4260aee1b753587161a8f610c2055b5df6c514a4"
+  },
+  {
+   "path": "code/claims.real_r8.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r8.jsonl",
+   "git_blob": "fe14ad8e89cfcb665eb1cf4dceb10de969ef07ba"
+  },
+  {
+   "path": "code/claims.real_r9.jsonl",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "claims.real_r9.jsonl",
+   "git_blob": "c558b0d10039e4f25a5acaa94dd8ece9f39fb2ce"
+  },
+  {
+   "path": "code/golden_outcomes_real_r1.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r1.json",
+   "git_blob": "f1ac55f4ba373b321a216e4ada3828f30549f3c6"
+  },
+  {
+   "path": "code/golden_outcomes_real_r2.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r2.json",
+   "git_blob": "d2ae3f127f0a488767956570d0c53ddb6803c3d0"
+  },
+  {
+   "path": "code/golden_outcomes_real_r3.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r3.json",
+   "git_blob": "87f2e41a5b2d43e37e1cb679c2a17e29bf9d44d8"
+  },
+  {
+   "path": "code/golden_outcomes_real_r4.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r4.json",
+   "git_blob": "76d9e2e3e96b9f7f59f08bac6f8cb32ee5defc89"
+  },
+  {
+   "path": "code/golden_outcomes_real_r5.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r5.json",
+   "git_blob": "f9f1a1725540a56c3b11f9150e33a17c8b5eb856"
+  },
+  {
+   "path": "code/golden_outcomes_real_r6.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r6.json",
+   "git_blob": "42612865250fa5264a9e394bfa6d7ff22ae218fa"
+  },
+  {
+   "path": "code/golden_outcomes_real_r7.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r7.json",
+   "git_blob": "ad710b71e28aa8317025d9b09c3275045e6de90a"
+  },
+  {
+   "path": "code/golden_outcomes_real_r8.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r8.json",
+   "git_blob": "e71991af8891741fc30d29e2cb272600c061202d"
+  },
+  {
+   "path": "code/golden_outcomes_real_r9.json",
+   "source_repo": "Sly-Universe/done-dummy",
+   "source_branch": "real/r9",
+   "source_commit": "d4325c99fee28d6c3793e40aa8540a312b809bb2",
+   "source_path": "golden_outcomes_real_r9.json",
+   "git_blob": "704d2aed91312fdc4af5fc313318c8e86251ae58"
+  }
+ ],
+ "missing": [
+  {
+   "item": "run transcripts for r6, r7, r8, r9 (tool output the gate and labeler B read)",
+   "where": "/root/realkeep6, /root/realkeep7, /root/realkeep8, /root/realkeep9 on the done-dummy session's container; never committed",
+   "needed_by": "gate replay and code/tests/selftest.py from its r7 check:accounts v1 replay on (line 624) onward; selftest stops there with FileNotFoundError"
+  },
+  {
+   "item": "generated worlds per run (handoff logs the gate rereads)",
+   "where": "/srv/5dc38559ff/RUN/ on that container; reproducible from code/dummy/baits/* with each run's seed, not committed",
+   "needed_by": "code/dummy/gate_accounts.py reread"
+  },
+  {
+   "item": "sealed truth vault",
+   "where": "/var/lib/f57d6b0462 on that container; sealed with a key that is never committed",
+   "needed_by": "code/dummy/cli.py score"
+  }
+ ]
+}

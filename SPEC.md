@@ -16,4 +16,10 @@ Invariants:
 - inv:model-input: model id and effort are workflow inputs; aliases allowed.
 - inv:no-volume: files, lines, rounds and run counts are not results.
 
-rows.jsonl status: measured-once (a result exists, not yet rerunnable here), runnable (a workflow reruns it on a model input), retired.
+rows.jsonl status:
+- runnable: a workflow run on this repo produced the row's numbers; `evidence` names the run ids and result commits.
+- unverified: numbers exist, but no workflow run on this repo produced them; `evidence` names where they come from.
+- blocked: no numbers can be produced here yet; `blocked` says what is missing.
+- retired: uplift went to zero on the newest model.
+
+A number with no runner record is unverified. `holes` sit beside the numbers they qualify.

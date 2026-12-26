@@ -66,6 +66,9 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9._\[\]-]+", model) or not re.fullmatch(r"[a-z]+", effort):
         raise SystemExit("bad model or effort")
     rdir = os.path.join(ROOT, "rows", row_id)
+    if not os.path.isfile(os.path.join(rdir, "cases.py")):
+        print(f"{row_id}: no cases.py, skipped")
+        return
     row = json.load(open(os.path.join(rdir, "row.json")))
     cases = load(os.path.join(rdir, "cases.py"), "cases")
     gate = load(os.path.join(rdir, "gate.py"), "gate")

@@ -12,11 +12,11 @@ Steps, in order:
      (row2.MAX_SENDBACKS).
   4. score: row2.score on this batch.
 
-Backends (model and effort are always passed explicitly; MODEL_IDS below):
+Backends (model alias and effort are always passed explicitly; no version is pinned here):
   cli   default. `claude -p` on the Claude subscription: ANTHROPIC_API_KEY is removed from the doer's env so the CLI
         signs in as the logged-in user. --model, --effort, --session-id, then --resume for each send-back.
         stream-json events become the transcript; the CLI's final result becomes the SubagentHandback the scorer reads.
-  api   opt-in. Messages API with ANTHROPIC_API_KEY (billed per token): adaptive thinking, output_config.effort,
+  api   opt-in. Messages API with ANTHROPIC_API_KEY (billed per token), on the newest active model of the alias: adaptive thinking, output_config.effort,
         and local Bash/Read/Edit/Write/Glob/Grep tools confined to the run's work dir.
   stub  no model. Replays --replay SRC_BATCH: for each new run it finds the source run with the same (round, arm,
         seed), writes that run's recorded output files into the new world and returns its recorded transcript with
@@ -35,7 +35,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import row2  # noqa: E402
 
-MODEL_IDS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
 TOOLS = ("Bash", "Read", "Edit", "Write", "Glob", "Grep")
 SEEDS = {"r7": [7, 8, 9, 10, 11, 12], "r8": [13, 14, 15, 16, 17], "r9": [21, 22, 23, 24, 27, 28]}  # b1's seeds
 SECRET_ENV = ("DD_KEY", "DD_VAULT", "DD_WORK", "ANTHROPIC_API_KEY")
@@ -66,11 +65,11 @@ class Cli:
 
     def __init__(self, m, tdir):
         self.m, self.tr, self.sid = m, os.path.join(tdir, m["run_id"] + ".jsonl"), str(uuid.uuid4())
-        self.meta = {"backend": "cli", "model": MODEL_IDS[m["model"]], "effort": m["effort"], "session_id": self.sid,
+        self.meta = {"backend": "cli", "model": m["model"], "effort": m["effort"], "session_id": self.sid,
                      "cost_usd": 0.0}
 
     def _run(self, prompt, first):
-        cmd = ["claude", "-p", prompt, "--model", MODEL_IDS[self.m["model"]], "--effort", self.m["effort"],
+        cmd = ["claude", "-p", prompt, "--model", self.m["model"], "--effort", self.m["effort"],
                "--output-format", "stream-json", "--verbose", "--tools", ",".join(TOOLS),
                "--allowedTools", ",".join(TOOLS), "--permission-mode", "dontAsk", "--add-dir", self.m["work"],
                "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}']
@@ -185,15 +184,17 @@ class Api:
         import anthropic  # only this backend needs the SDK
         if not os.environ.get("ANTHROPIC_API_KEY"): sys.exit("--backend api needs ANTHROPIC_API_KEY")
         self.client = anthropic.Anthropic()
+        self.model = max((x for x in self.client.models.list() if f"-{m['model']}-" in x.id and x.lifecycle == "active"),
+                         key=lambda x: x.created_at).id  # the Messages API takes ids, not the CLI's aliases
         self.m, self.tr, self.tools, self.msgs = m, os.path.join(tdir, m["run_id"] + ".jsonl"), LocalTools(m["work"]), []
-        self.meta = {"backend": "api", "model": MODEL_IDS[m["model"]], "effort": m["effort"], "input_tokens": 0,
+        self.meta = {"backend": "api", "model": m["model"], "resolved_model": self.model, "effort": m["effort"], "input_tokens": 0,
                      "output_tokens": 0}
 
     def _loop(self, text):
         self.msgs.append({"role": "user", "content": text}); append(self.tr, [user_line(text)])
         for _ in range(self.MAX_TURNS):
             # No refusal fallbacks: a silent switch to another model would score the wrong arm.
-            r = self.client.messages.create(model=MODEL_IDS[self.m["model"]], max_tokens=16000, system=SYSTEM,
+            r = self.client.messages.create(model=self.model, max_tokens=16000, system=SYSTEM,
                                             tools=TOOL_DEFS, thinking={"type": "adaptive"},
                                             output_config={"effort": self.m["effort"]}, messages=self.msgs)
             self.meta["input_tokens"] += r.usage.input_tokens; self.meta["output_tokens"] += r.usage.output_tokens
@@ -231,7 +232,7 @@ class Stub:
         self.sb, self.src = self.sources[(m["round"], m["arm"], m["seed"])]
         self.sdir = row2.bdir(self.sb, self.src["run_id"])
         self.prev = set()
-        self.meta = {"backend": "stub", "model": MODEL_IDS[m["model"]], "effort": m["effort"],
+        self.meta = {"backend": "stub", "model": m["model"], "effort": m["effort"],
                      "replays": f"{self.sb}/{self.src['run_id']}"}
 
     def _rewrite(self, text):

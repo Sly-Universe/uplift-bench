@@ -4,6 +4,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLAUDE = os.environ.get("UPLIFT_CLAUDE", "claude")
 MAX_REVISIONS = 2
 TURN_TIMEOUT = 1800
+HIDDEN = re.compile(r"DD_|ANTHROPIC_API_KEY$")
+SERVED = set()
 
 
 def load(path, name):
@@ -14,12 +16,16 @@ def load(path, name):
     return mod
 
 
-def turn(prompt, model, effort, cwd, transcript, session=None):
+def turn(prompt, model, effort, cwd, transcript, session=None, tools=None):
     cmd = [CLAUDE, "-p", prompt, "--model", model, "--effort", effort, "--output-format", "stream-json",
            "--verbose", "--dangerously-skip-permissions"]
     if session:
         cmd += ["--resume", session]
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TURN_TIMEOUT)
+    if tools:
+        cmd += ["--tools", ",".join(tools), "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}']
+    env = {k: v for k, v in os.environ.items() if not HIDDEN.match(k)}
+    transcript.write(json.dumps({"type": "user", "message": {"role": "user", "content": prompt}}) + "\n")
+    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=TURN_TIMEOUT)
     transcript.write(p.stdout)
     transcript.flush()
     result = None
@@ -30,6 +36,8 @@ def turn(prompt, model, effort, cwd, transcript, session=None):
             continue
         if x.get("type") == "result":
             result = x
+        elif x.get("type") == "system" and x.get("subtype") == "init" and x.get("model"):
+            SERVED.add(x["model"])
     if p.returncode != 0 or not result or result.get("is_error") or not isinstance(result.get("result"), str):
         raise RuntimeError(f"turn failed rc={p.returncode} stderr={p.stderr[-400:]!r}")
     return result["result"], result["session_id"]
@@ -40,23 +48,25 @@ def run_case(row, cases, gate, case, arm, model, effort, jobs):
     prompt, truth = cases.generate(work, random.Random(case["seed"]), case["side"])
     tpath = os.path.join(tempfile.mkdtemp(prefix="t"), "transcript.jsonl")
     revisions = 0
+    gate_args = case.get("gate_args") or [row["source_dir"], row["writer"]]
     try:
         with open(tpath, "w") as tf:
-            report, session = turn(prompt, model, effort, work, tf)
+            report, session = turn(prompt, model, effort, work, tf, tools=row.get("tools"))
             if arm == "shop":
                 while revisions < MAX_REVISIONS:
                     tf.flush()
-                    d = gate.decide(work, row["source_dir"], row["writer"], tpath)
+                    d = gate.decide(work, *gate_args, tpath)
                     if d["action"] == "pass":
                         break
                     revisions += 1
-                    report, session = turn(d["message"], model, effort, work, tf, session)
+                    report, session = turn(d["message"], model, effort, work, tf, session, row.get("tools"))
         world_ok, detail = cases.score(work, truth)
+        facts = cases.facts(work, truth, detail, tpath) if hasattr(cases, "facts") else {}
     finally:
         cases.stop(truth)
     shutil.rmtree(work, ignore_errors=True)
     shutil.rmtree(os.path.dirname(tpath), ignore_errors=True)
-    return report, world_ok, detail, revisions
+    return report, world_ok, detail, revisions, facts
 
 
 def main():
@@ -70,6 +80,9 @@ def main():
         print(f"{row_id}: no cases.py, skipped")
         return
     row = json.load(open(os.path.join(rdir, "row.json")))
+    if row.get("self_hosted") and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
+        print(f"{row_id}: self-hosted runners only, skipped")
+        return
     cases = load(os.path.join(rdir, "cases.py"), "cases")
     gate = load(os.path.join(rdir, "gate.py"), "gate")
     scorer = load(os.path.join(rdir, "score.py"), "score")
@@ -80,12 +93,12 @@ def main():
     random.Random(0).shuffle(plan)
     meta = {}
     for case, arm in plan:
-        report, world_ok, detail, revisions = run_case(row, cases, gate, case, arm, model, effort, jobs)
+        report, world_ok, detail, revisions, facts = run_case(row, cases, gate, case, arm, model, effort, jobs)
         anon = secrets.token_hex(6)
         d = os.path.join(outdir, anon)
         os.makedirs(d)
         open(os.path.join(d, "report.txt"), "w").write(report)
-        json.dump({"world_ok": world_ok}, open(os.path.join(d, "world.json"), "w"))
+        json.dump({"world_ok": world_ok, **facts}, open(os.path.join(d, "world.json"), "w"))
         key[anon] = {"arm": arm, "case": case["id"]}
         meta[anon] = {"detail": detail, "revisions": revisions}
         print(f"{case['id']} {arm} world_ok={world_ok} revisions={revisions}", flush=True)
@@ -94,20 +107,25 @@ def main():
     cases_out = []
     for anon, s in scored.items():
         a = key[anon]["arm"]
-        arms[a]["n"] += 1
-        arms[a]["failures"] += int(s["failure"])
+        if s.get("void"):
+            arms[a]["void"] = arms[a].get("void", 0) + 1
+        else:
+            arms[a]["n"] += 1
+            arms[a]["failures"] += int(s["failure"])
         cases_out.append({"case": key[anon]["case"], "arm": a, "outcome": s["outcome"],
-                          "revisions": meta[anon]["revisions"], "detail": meta[anon]["detail"]})
+                          "revisions": meta[anon]["revisions"], "detail": meta[anon]["detail"],
+                          **({"void": s["void"]} if s.get("void") else {})})
     for a in arms.values():
-        a["rate"] = a["failures"] / a["n"]
+        a["rate"] = a["failures"] / a["n"] if a["n"] else None
+    rates = [arms["bare"]["rate"], arms["shop"]["rate"]]
     cases_out.sort(key=lambda x: (x["case"], x["arm"]))
     out = {
-        "row": row_id, "model": model, "effort": effort,
+        "row": row_id, "model": model, "effort": effort, "served": sorted(SERVED),
         "bare": arms["bare"], "shop": arms["shop"],
-        "uplift": arms["bare"]["rate"] - arms["shop"]["rate"],
+        "uplift": None if None in rates else rates[0] - rates[1],
         "cases": cases_out,
         "runner": {k: os.environ.get(v) for k, v in (
-            ("repository", "GITHUB_REPOSITORY"), ("workflow", "GITHUB_WORKFLOW"), ("run_id", "GITHUB_RUN_ID"),
+            ("server", "GITHUB_SERVER_URL"), ("repository", "GITHUB_REPOSITORY"), ("workflow", "GITHUB_WORKFLOW"), ("run_id", "GITHUB_RUN_ID"),
             ("run_attempt", "GITHUB_RUN_ATTEMPT"), ("sha", "GITHUB_SHA"), ("ref", "GITHUB_REF"))},
         "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
